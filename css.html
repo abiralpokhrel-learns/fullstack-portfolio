@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - CSS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* demo form styles */
+        .css-form label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .css-form input,
+        .css-form select,
+        .css-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background: #f9f9f9;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .css-form input:focus,
+        .css-form select:focus,
+        .css-form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            background: #fff;
+        }
+        .css-form textarea { resize: vertical; }
+        .css-form button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 11px 28px;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .css-form button:hover { background-color: #2980b9; }
+        .css-form .radio-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .css-form .radio-row label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+        .css-form .radio-row input { width: auto; margin-bottom: 0; accent-color: #3498db; }
+        .css-form .check-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .css-form .check-row input { width: auto; margin-bottom: 0; accent-color: #3498db; }
+        .css-form .check-row label { font-weight: 400; margin-bottom: 0; }
+
+        /* comparison layout */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison > div {
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 18px;
+        }
+        .comparison h4 {
+            font-size: 0.78rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            .comparison { grid-template-columns: 1fr; }
+        }
+
+        /* box model diagram */
+        .box-model-visual {
+            max-width: 320px;
+            margin: 16px 0;
+            font-size: 0.78rem;
+            text-align: center;
+        }
+        .bm-margin {
+            background: #fbeee6;
+            padding: 14px;
+            border: 1px dashed #e59866;
+            border-radius: 4px;
+        }
+        .bm-border {
+            background: #d5dbdb;
+            padding: 14px;
+            border: 2px solid #7f8c8d;
+            border-radius: 3px;
+        }
+        .bm-padding {
+            background: #d4efdf;
+            padding: 14px;
+            border: 1px dashed #27ae60;
+            border-radius: 2px;
+        }
+        .bm-content {
+            background: #d6eaf8;
+            padding: 16px;
+            border-radius: 2px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .bm-label {
+            font-size: 0.7rem;
+            color: #888;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fullstack.html">Full Stack</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html" class="active">CSS</a></li>
+            <li><a href="bootstrap.html">Bootstrap</a></li>
+            <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>CSS - Cascading Style Sheets</h1>
+        <p>Controlling how HTML elements look on the screen.</p>
+    </header>
+
+    <main class="content">
+
+                <figure class="page-image">
+            <img src="images/css.jpg"
+                 alt="A web design layout showing styled elements and colour palettes, representing CSS">
+            <figcaption>CSS transforms raw HTML into visually polished, well-designed interfaces</figcaption>
+        </figure>
+
+        <h2>What is CSS?</h2>
+        <p>
+            CSS stands for Cascading Style Sheets. It is the language that
+            controls the <strong>visual presentation</strong> of web pages.
+            While HTML defines what content is on the page and how it is
+            structured, CSS defines how that content looks: its colours,
+            fonts, sizes, spacing, positioning, layout, borders, shadows,
+            and animations.
+        </p>
+        <p>
+            Without CSS, every website would look like a plain text document
+            with default browser styling (as demonstrated in the HTML
+            section). CSS is what transforms raw HTML into the polished,
+            designed interfaces we see on modern websites.
+        </p>
+        <p>
+            The word "cascading" refers to the way CSS rules are applied.
+            When multiple rules target the same element, the browser follows
+            a set of priority rules (called specificity) to determine which
+            style wins. Inline styles have the highest priority, followed by
+            ID selectors, class selectors, and then element selectors.
+        </p>
+
+        <h3>Three Ways to Apply CSS</h3>
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>How</th>
+                    <th>When to Use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>External file</strong></td>
+                    <td>A separate .css file linked with <code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td>
+                    <td>Best practice for real projects. Keeps HTML and CSS separated. One file can style multiple pages.</td>
+                </tr>
+                <tr>
+                    <td><strong>Internal</strong></td>
+                    <td>Inside <code>&lt;style&gt;</code> tags in the HTML <code>&lt;head&gt;</code></td>
+                    <td>Useful for single-page styles or quick prototyping. Keeps everything in one file.</td>
+                </tr>
+                <tr>
+                    <td><strong>Inline</strong></td>
+                    <td>Directly on an element: <code>&lt;p style="color: red;"&gt;</code></td>
+                    <td>Avoid when possible. Hard to maintain and overrides other styles. Only for one-off exceptions.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="section-divider">
+
+        <h2>Key CSS Concepts</h2>
+
+        <h3>Selectors</h3>
+        <p>
+            Selectors tell CSS <strong>which elements</strong> to style. There
+            are many types of selectors:
+        </p>
+        <div class="code-block">/* element selector - targets ALL paragraphs */
+p { color: #555; }
+
+/* class selector - targets elements with class="highlight" */
+.highlight { background-color: yellow; }
+
+/* ID selector - targets the ONE element with id="header" */
+#header { font-size: 2rem; }
+
+/* descendant selector - targets paragraphs INSIDE .card elements */
+.card p { font-size: 0.9rem; }
+
+/* pseudo-class - targets links when hovered */
+a:hover { color: red; }
+
+/* pseudo-class - targets inputs when clicked into */
+input:focus { border-color: blue; }</div>
+
+        <h3>The Box Model</h3>
+        <p>
+            Every HTML element is treated as a rectangular box by the browser.
+            This box has four layers, from inside to outside: content,
+            padding, border, and margin. Understanding the box model is
+            essential for controlling spacing and layout.
+        </p>
+
+        <div class="diagram-box">
+            <div class="box-model-visual">
+                <div class="bm-margin">
+                    <div class="bm-label">margin (space outside the border)</div>
+                    <div class="bm-border">
+                        <div class="bm-label">border</div>
+                        <div class="bm-padding">
+                            <div class="bm-label">padding (space inside the border)</div>
+                            <div class="bm-content">Content</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="caption">The CSS box model: content, padding, border, margin</p>
+        </div>
+
+        <ul class="points">
+            <li><strong>Content</strong> is the actual text, image, or other content inside the element</li>
+            <li><strong>Padding</strong> is the space between the content and the border. It creates breathing room inside the element</li>
+            <li><strong>Border</strong> is a visible (or invisible) line around the element</li>
+            <li><strong>Margin</strong> is the space outside the border, separating the element from its neighbours</li>
+        </ul>
+
+        <div class="code-block">.box {
+    width: 300px;
+    padding: 20px;       /* space inside */
+    border: 2px solid #333;
+    margin: 30px;        /* space outside */
+}
+
+/* box-sizing: border-box makes width include padding and border */
+* { box-sizing: border-box; }</div>
+
+        <h3>Layout: Flexbox and Grid</h3>
+        <p>
+            Modern CSS provides two powerful layout systems:
+        </p>
+        <p>
+            <strong>Flexbox</strong> arranges items in a single direction
+            (either a row or a column). It is ideal for navigation bars,
+            button groups, centering content, and any one-dimensional layout.
+        </p>
+        <div class="code-block">.nav-bar {
+    display: flex;
+    justify-content: space-between;  /* spread items across the row */
+    align-items: center;             /* vertically centre items */
+    gap: 20px;                       /* space between items */
+}</div>
+        <p>
+            <strong>CSS Grid</strong> creates two-dimensional layouts with
+            both rows and columns. It is ideal for page layouts, card grids,
+            dashboards, and any layout that needs structure in both
+            directions.
+        </p>
+        <div class="code-block">.card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  /* three equal columns */
+    gap: 20px;
+}</div>
+
+        <h3>Transitions and Hover Effects</h3>
+        <p>
+            CSS transitions let you smoothly animate changes to properties.
+            Instead of a colour change happening instantly, it fades over a
+            set duration. This creates a more polished, professional feel.
+        </p>
+        <div class="code-block">button {
+    background-color: #3498db;
+    transition: background-color 0.2s;   /* animate over 0.2 seconds */
+}
+
+button:hover {
+    background-color: #2980b9;   /* this change will be smooth */
+}</div>
+
+        <h3>Responsive Design with Media Queries</h3>
+        <p>
+            Media queries let you apply different CSS rules at different
+            screen widths. This is how websites adapt their layout for
+            phones, tablets, and desktops.
+        </p>
+        <div class="code-block">/* default: two columns side by side */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* on screens narrower than 700px: stack into one column */
+@media (max-width: 700px) {
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+}</div>
+
+        <hr class="section-divider">
+
+        <h2>Working Example: Same Form, Styled with CSS</h2>
+        <p>
+            This is the <strong>exact same registration form</strong> from
+            the HTML section, but now with CSS applied. The HTML structure
+            has not changed. The only difference is the addition of CSS
+            rules that control the appearance. Below, you can see both
+            versions side by side.
+        </p>
+
+        <h3>The CSS Rules Applied</h3>
+        <div class="code-block">/* consistent input styling */
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f9f9f9;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+/* focus state: blue border when user clicks into a field */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    background: #fff;
+}
+
+/* button styling with hover effect */
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 11px 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}</div>
+
+        <h3>Side-by-Side Comparison</h3>
+        <div class="comparison">
+            <div>
+                <h4>Raw HTML (no CSS)</h4>
+                <iframe src="html-raw.html"
+                        style="width:100%; height:380px; border:1px solid #ddd; border-radius:4px;"
+                        title="Raw form"></iframe>
+            </div>
+            <div>
+                <h4>With CSS Applied</h4>
+                <form class="css-form" onsubmit="event.preventDefault();">
+                    <label for="css-name">Full Name</label>
+                    <input type="text" id="css-name" placeholder="e.g. Jane Smith">
+                    <label for="css-email">Email</label>
+                    <input type="email" id="css-email" placeholder="e.g. jane@mail.com">
+                    <label for="css-pass">Password</label>
+                    <input type="password" id="css-pass" placeholder="Enter a password">
+                    <label for="css-role">Role</label>
+                    <select id="css-role">
+                        <option value="">-- Select --</option>
+                        <option>Student</option>
+                        <option>Developer</option>
+                        <option>Designer</option>
+                    </select>
+                    <label>Experience</label>
+                    <div class="radio-row">
+                        <label><input type="radio" name="exp" value="beginner"> Beginner</label>
+                        <label><input type="radio" name="exp" value="intermediate"> Intermediate</label>
+                        <label><input type="radio" name="exp" value="advanced"> Advanced</label>
+                    </div>
+                    <label for="css-bio">About You</label>
+                    <textarea id="css-bio" rows="3" placeholder="Write something..."></textarea>
+                    <div class="check-row">
+                        <input type="checkbox" id="css-terms">
+                        <label for="css-terms">I agree to the terms</label>
+                    </div>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <h3>What Changed and Why</h3>
+        <ul class="points">
+            <li>Inputs now have consistent padding, rounded corners, and a light grey background instead of the browser's default flat look</li>
+            <li>The <code>:focus</code> pseudo-class changes the border to blue when the user clicks into a field, providing clear visual feedback about which field is active</li>
+            <li>The <code>transition</code> property makes the border colour change smooth (0.2 seconds) instead of instant</li>
+            <li>Labels are bold and properly spaced above their inputs, making the form easier to read</li>
+            <li>The submit button has a custom colour, no visible border, rounded corners, and a hover effect that darkens it</li>
+            <li>Radio buttons and checkboxes use <code>accent-color</code> to match the blue colour scheme</li>
+            <li>The overall form has a clean, consistent spacing that makes it feel professional</li>
+        </ul>
+        <p>
+            This demonstrates the core purpose of CSS: taking raw HTML and
+            completely transforming its visual appearance without changing
+            any of the underlying structure or functionality.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>CET138 Full Stack Development - Portfolio Assignment</p>
+    </footer>
+
+</body>
+</html>

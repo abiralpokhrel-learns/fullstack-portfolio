@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - HTML</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tag-diagram {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        .tag-part {
+            padding: 8px 14px;
+            border: 1px solid #ddd;
+        }
+        .tag-open { background: #eaf2f8; color: #2c3e50; border-radius: 4px 0 0 4px; }
+        .tag-content { background: #fff; color: #555; }
+        .tag-close { background: #eaf2f8; color: #2c3e50; border-radius: 0 4px 4px 0; }
+        .tag-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: #999;
+            text-align: center;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fullstack.html">Full Stack</a></li>
+            <li><a href="html.html" class="active">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="bootstrap.html">Bootstrap</a></li>
+            <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>HTML - HyperText Markup Language</h1>
+        <p>The foundation and structure of every web page on the internet.</p>
+    </header>
+
+    <main class="content">
+                <figure class="page-image">
+            <img src="images/html.jpg"
+                 alt="HTML code displayed on a computer screen showing tags and elements">
+            <figcaption>HTML is the markup language that provides the structure for every web page</figcaption>
+        </figure>
+
+        <h2>What is HTML?</h2>
+        <p>
+            HTML stands for HyperText Markup Language. It is the standard
+            language used to create and structure content on the web. Every
+            website you have ever visited is built on HTML. It is not a
+            programming language (it does not have variables, loops, or logic).
+            Instead, it is a <strong>markup language</strong>, which means it
+            uses special tags to label and organise content so that a web
+            browser knows how to display it.
+        </p>
+        <p>
+            HTML tells the browser things like: "this text is a heading",
+            "this is a paragraph", "this is an image", "this is a link to
+            another page", "this is a form where the user can type their
+            name". Without HTML, the browser would not know how to structure
+            anything on the page.
+        </p>
+        <p>
+            The current version is <strong>HTML5</strong>, which was
+            finalised in 2014 and introduced many new features including
+            semantic elements, native video and audio support, form
+            validation attributes, and the canvas element for drawing
+            graphics.
+        </p>
+
+        <h3>How HTML Elements Work</h3>
+        <p>
+            HTML is made up of <strong>elements</strong>. An element usually
+            consists of an opening tag, some content, and a closing tag:
+        </p>
+
+        <div class="diagram-box">
+            <div class="tag-diagram">
+                <div>
+                    <div class="tag-part tag-open">&lt;p&gt;</div>
+                    <div class="tag-label">Opening tag</div>
+                </div>
+                <div>
+                    <div class="tag-part tag-content">This is a paragraph.</div>
+                    <div class="tag-label">Content</div>
+                </div>
+                <div>
+                    <div class="tag-part tag-close">&lt;/p&gt;</div>
+                    <div class="tag-label">Closing tag</div>
+                </div>
+            </div>
+            <p class="caption">Anatomy of an HTML element</p>
+        </div>
+
+        <p>
+            The opening tag marks where the element begins. The closing tag
+            (with a forward slash) marks where it ends. Some elements are
+            <strong>self-closing</strong> and do not need a closing tag
+            because they do not contain text content. Examples include
+            <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>,
+            <code>&lt;br&gt;</code>, and <code>&lt;hr&gt;</code>.
+        </p>
+
+        <h3>Attributes</h3>
+        <p>
+            Attributes are extra pieces of information added to the opening
+            tag of an element. They are written as name-value pairs. For
+            example:
+        </p>
+        <div class="code-block">&lt;a href="https://example.com" target="_blank"&gt;Visit Example&lt;/a&gt;
+
+&lt;img src="photo.jpg" alt="A description of the photo" width="300"&gt;
+
+&lt;input type="email" id="userEmail" name="email" required&gt;</div>
+        <p>
+            In the examples above, <code>href</code>, <code>target</code>,
+            <code>src</code>, <code>alt</code>, <code>type</code>,
+            <code>id</code>, <code>name</code>, and <code>required</code>
+            are all attributes. Each one provides additional information
+            that the browser uses when rendering or processing the element.
+        </p>
+
+        <h3>Document Structure</h3>
+        <p>
+            Every HTML page must follow a basic structure. This tells the
+            browser what version of HTML is being used, what language the
+            page is in, and separates the metadata (head) from the visible
+            content (body):
+        </p>
+        <div class="code-block">&lt;!DOCTYPE html&gt;           &lt;!-- tells browser this is HTML5 --&gt;
+&lt;html lang="en"&gt;           &lt;!-- root element, sets language --&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;  &lt;!-- character encoding --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;  &lt;!-- shown in browser tab --&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;  &lt;!-- link to CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- all visible content goes here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+        <h3>Semantic HTML</h3>
+        <p>
+            Semantic HTML means using tags that describe the
+            <strong>meaning</strong> of the content, not just its appearance.
+            For example, instead of using a generic <code>&lt;div&gt;</code>
+            for everything, you use specific tags that tell the browser (and
+            screen readers and search engines) what role the content plays:
+        </p>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Semantic Tag</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>&lt;header&gt;</code></td><td>The introductory section of a page or section</td></tr>
+                <tr><td><code>&lt;nav&gt;</code></td><td>A block of navigation links</td></tr>
+                <tr><td><code>&lt;main&gt;</code></td><td>The primary content of the page (used once)</td></tr>
+                <tr><td><code>&lt;article&gt;</code></td><td>A self-contained piece of content (blog post, news article)</td></tr>
+                <tr><td><code>&lt;section&gt;</code></td><td>A thematic grouping of content</td></tr>
+                <tr><td><code>&lt;aside&gt;</code></td><td>Content tangentially related to the main content (sidebar)</td></tr>
+                <tr><td><code>&lt;footer&gt;</code></td><td>The closing section of a page or section</td></tr>
+                <tr><td><code>&lt;figure&gt;</code></td><td>An image, diagram, or illustration with a caption</td></tr>
+            </tbody>
+        </table>
+
+        <p>
+            Using semantic HTML improves <strong>accessibility</strong>
+            (screen readers can navigate the page structure properly),
+            <strong>SEO</strong> (search engines understand the content
+            hierarchy), and <strong>maintainability</strong> (other
+            developers can read and understand the code more easily).
+        </p>
+
+        <h3>HTML Forms</h3>
+        <p>
+            Forms are one of the most important parts of HTML. They allow
+            users to input data and submit it to a server. A form is created
+            with the <code>&lt;form&gt;</code> tag and contains various input
+            elements. The <code>action</code> attribute specifies where to
+            send the data, and the <code>method</code> attribute specifies
+            how (GET appends data to the URL, POST sends it in the request
+            body).
+        </p>
+        <p>
+            Common form elements include:
+        </p>
+        <ul class="points">
+            <li><code>&lt;input type="text"&gt;</code> for single-line text</li>
+            <li><code>&lt;input type="email"&gt;</code> for email addresses (browser validates format)</li>
+            <li><code>&lt;input type="password"&gt;</code> for passwords (hides characters)</li>
+            <li><code>&lt;input type="number"&gt;</code> for numeric values</li>
+            <li><code>&lt;input type="date"&gt;</code> for date selection</li>
+            <li><code>&lt;input type="tel"&gt;</code> for telephone numbers</li>
+            <li><code>&lt;input type="radio"&gt;</code> for selecting one option from a group</li>
+            <li><code>&lt;input type="checkbox"&gt;</code> for selecting multiple options</li>
+            <li><code>&lt;select&gt;</code> for dropdown menus</li>
+            <li><code>&lt;textarea&gt;</code> for multi-line text</li>
+            <li><code>&lt;button&gt;</code> for submitting or resetting the form</li>
+            <li><code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> for grouping related fields</li>
+        </ul>
+
+        <div class="info-box">
+            <p>
+                <strong>Accessibility note:</strong> Every input should have a
+                corresponding <code>&lt;label&gt;</code> element. The label's
+                <code>for</code> attribute must match the input's
+                <code>id</code> attribute. This allows screen readers to
+                announce what each field is for, and it also lets users click
+                the label text to focus the input.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+                <h2>Working Example: Registration Form (Pure HTML)</h2>
+        <p>
+            The example below is a registration form built with only HTML.
+            No CSS has been applied anywhere. What you see is the browser's
+            own default styling. The form includes text inputs, email,
+            password, date, telephone, a dropdown, radio buttons, checkboxes,
+            a textarea, and submit/reset buttons.
+        </p>
+        <p>
+            The purpose of this example is to demonstrate that HTML handles
+            <strong>structure and functionality</strong>. The form works. You
+            can type in fields, pick options, tick boxes, and submit. But it
+            looks plain and unstyled. The visual design is handled by CSS,
+            which is covered on the next page.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>Note:</strong> The code block below shows a
+                simplified excerpt of the form, highlighting the key HTML
+                elements and attributes used. The full form displayed in the
+                live demo underneath contains additional fields (phone,
+                username, radio buttons, textarea, checkbox) that follow the
+                same patterns shown in the excerpt.
+            </p>
+        </div>
+
+       
+
+        <div class="code-block">&lt;form action="/register" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Personal Details&lt;/legend&gt;
+
+    &lt;label for="name"&gt;Full Name:&lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" id="name" name="name" required&gt;&lt;br&gt;&lt;br&gt;
+
+    &lt;label for="email"&gt;Email:&lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" id="email" name="email" required&gt;&lt;br&gt;&lt;br&gt;
+
+    &lt;label for="dob"&gt;Date of Birth:&lt;/label&gt;&lt;br&gt;
+    &lt;input type="date" id="dob" name="dob"&gt;
+  &lt;/fieldset&gt;
+
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+  &lt;button type="reset"&gt;Clear&lt;/button&gt;
+&lt;/form&gt;</div>
+
+        <iframe src="html-raw.html" class="demo-frame" height="540"
+                title="Raw HTML form"></iframe>
+
+        <h3>How This Example Works</h3>
+        <ul class="points">
+            <li>The <code>required</code> attribute prevents the form from submitting if those fields are empty</li>
+            <li>The <code>type="email"</code> attribute tells the browser to check for a valid email format before allowing submission</li>
+            <li>The <code>type="date"</code> attribute shows a native date picker in the browser</li>
+            <li>The <code>&lt;fieldset&gt;</code> element draws a border around related fields, and <code>&lt;legend&gt;</code> gives it a title</li>
+            <li>Each <code>&lt;label&gt;</code> is linked to its <code>&lt;input&gt;</code> through matching <code>for</code> and <code>id</code> attributes</li>
+            <li>Radio buttons with the same <code>name</code> attribute are grouped together so only one can be selected</li>
+            <li>The <code>reset</code> button clears all fields back to their default values</li>
+        </ul>
+
+        <a href="html-raw.html" target="_blank" class="page-link">
+            Open HTML example in new tab
+        </a>
+
+    </main>
+
+    <footer>
+        <p>CET138 Full Stack Development - Portfolio Assignment</p>
+    </footer>
+
+</body>
+</html>

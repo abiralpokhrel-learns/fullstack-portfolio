@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Bootstrap</title>
+    <link rel="stylesheet" href="style.css">
+      <style>
+        .grid-visual {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3px;
+            margin: 16px 0;
+        }
+        .grid-cell {
+            background-color: #eef2ff;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.72rem;
+            color: #1e293b;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        .grid-example {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3px;
+            margin: 10px 0;
+        }
+        .grid-span {
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.78rem;
+            color: white;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        .span-blue { background-color: #6366f1; }
+        .span-dark { background-color: #1e293b; }
+        .span-grey { background-color: #94a3b8; }
+
+        .cdn-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .cdn-step {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #1e293b;
+            min-width: 140px;
+        }
+        .cdn-step small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.74rem;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+        .cdn-step.highlight {
+            background-color: #1e293b;
+            color: white;
+            border-color: #1e293b;
+        }
+        .cdn-step.highlight small { color: #94a3b8; }
+        .cdn-arrow {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            padding: 0 8px;
+        }
+        @media (max-width: 600px) {
+            .cdn-diagram { flex-direction: column; gap: 4px; }
+            .cdn-arrow { transform: rotate(90deg); }
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 18px 0;
+        }
+        .compare-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        .compare-box h4 {
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        .compare-box p { font-size: 0.88rem; }
+        @media (max-width: 600px) {
+            .compare-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fullstack.html">Full Stack</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="bootstrap.html" class="active">Bootstrap</a></li>
+            <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>Bootstrap Framework</h1>
+        <p>A CSS framework for building responsive, professional websites quickly.</p>
+    </header>
+
+    <main class="content">
+                <figure class="page-image">
+            <img src="images/bootstrap.jpg"
+                 alt="A web design layout showing styled elements and colour palettes, representing CSS">
+            <figcaption>CSS transforms raw HTML into visually polished, well-designed interfaces</figcaption>
+        </figure>
+
+        <h2>What is Bootstrap?</h2>
+        <p>
+            Bootstrap is a free, open-source CSS framework originally created
+            by Mark Otto and Jacob Thornton at Twitter in 2011. It provides a
+            large collection of pre-written CSS classes and JavaScript
+            components that developers can use to build responsive, visually
+            consistent websites without writing all the CSS from scratch.
+        </p>
+        <p>
+            Instead of spending hours writing custom CSS for buttons, forms,
+            navigation bars, and page layouts, you simply add Bootstrap's
+            class names to your HTML elements and the framework handles the
+            styling for you. For example, adding the class
+            <code>btn btn-primary</code> to a <code>&lt;button&gt;</code>
+            element instantly gives it a blue, rounded, properly-spaced
+            appearance.
+        </p>
+        <p>
+            The current version is <strong>Bootstrap 5</strong>, which dropped
+            the jQuery dependency that earlier versions required. It is
+            mobile-first, meaning styles are designed for small screens first
+            and then scale up for larger devices.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>Why use a framework?</strong> Writing CSS from scratch
+                is valuable for learning (as demonstrated in the CSS section of
+                this portfolio), but in real-world projects, speed and
+                consistency matter. Bootstrap lets you build a professional
+                looking page in minutes, ensures cross-browser compatibility,
+                and provides a tested, responsive grid system out of the box.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== CDN SECTION ========== -->
+        <h2>What is a CDN?</h2>
+        <p>
+            CDN stands for <strong>Content Delivery Network</strong>. It is a
+            network of servers distributed around the world that host and
+            deliver files (like CSS stylesheets, JavaScript files, images,
+            and fonts) to users. Instead of downloading Bootstrap files and
+            storing them in your own project folder, you can link to a copy
+            of Bootstrap that is already hosted on a CDN server.
+        </p>
+        <p>
+            When your web page loads, the browser sees the CDN link in your
+            HTML and fetches the Bootstrap file from the nearest CDN server.
+            This is often faster than loading it from your own server because
+            CDN providers like jsDelivr, Cloudflare, and unpkg have servers
+            in many countries and are optimised for fast delivery.
+        </p>
+
+        <h3>How CDN Delivery Works</h3>
+        <div class="diagram-box">
+            <div class="cdn-diagram">
+                <div class="cdn-step">
+                    Your HTML Page
+                    <small>Contains a link tag pointing to CDN</small>
+                </div>
+                <span class="cdn-arrow">&rarr;</span>
+                <div class="cdn-step">
+                    Browser
+                    <small>Reads the link and sends a request</small>
+                </div>
+                <span class="cdn-arrow">&rarr;</span>
+                <div class="cdn-step highlight">
+                    CDN Server
+                    <small>Nearest server responds with the file</small>
+                </div>
+                <span class="cdn-arrow">&rarr;</span>
+                <div class="cdn-step">
+                    Browser
+                    <small>Applies Bootstrap styles to your page</small>
+                </div>
+            </div>
+            <p class="caption">How Bootstrap is loaded from a CDN</p>
+        </div>
+
+        <h3>Adding Bootstrap via CDN</h3>
+        <p>
+            To use Bootstrap in your project, you need to add two lines to
+            your HTML. The first is a <code>&lt;link&gt;</code> tag in the
+            <code>&lt;head&gt;</code> section that loads the Bootstrap CSS
+            file. The second is a <code>&lt;script&gt;</code> tag just before
+            the closing <code>&lt;/body&gt;</code> tag that loads the
+            Bootstrap JavaScript file (needed for interactive components
+            like the navbar toggler, dropdown menus, and modal popups).
+        </p>
+
+        <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+
+    &lt;!-- STEP 1: Bootstrap CSS (in the head) --&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;!-- your page content here --&gt;
+
+    &lt;!-- STEP 2: Bootstrap JavaScript (before closing body) --&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"&gt;
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+        <p>
+            That is all you need. Once these two lines are in your HTML, you
+            can start using any Bootstrap class in your page. No download,
+            no installation, no configuration.
+        </p>
+
+        <h3>CDN vs Local Installation</h3>
+        <p>
+            There are two ways to include Bootstrap in a project. Each has
+            advantages and disadvantages:
+        </p>
+
+        <div class="compare-grid">
+            <div class="compare-box">
+                <h4>CDN (Remote Link)</h4>
+                <ul class="points">
+                    <li>No files to download or manage</li>
+                    <li>Just add two lines of HTML</li>
+                    <li>Fast delivery from global servers</li>
+                    <li>Browser may already have the file cached from another site</li>
+                    <li>Requires an internet connection to load</li>
+                    <li>You depend on the CDN provider being online</li>
+                </ul>
+            </div>
+            <div class="compare-box">
+                <h4>Local Installation (Downloaded Files)</h4>
+                <ul class="points">
+                    <li>Files are stored in your own project folder</li>
+                    <li>Works offline without internet</li>
+                    <li>Full control over which version you use</li>
+                    <li>Can be installed with npm: <code>npm install bootstrap</code></li>
+                    <li>Increases your project folder size</li>
+                    <li>You must update the files manually when new versions release</li>
+                </ul>
+            </div>
+        </div>
+
+        <p>
+            For learning and small projects, the CDN method is the simplest
+            and fastest approach. For production applications or offline
+            development, local installation gives you more control. In this
+            portfolio, all Bootstrap examples use the CDN method.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>Caching benefit:</strong> Because many websites use the
+                same Bootstrap CDN link, there is a good chance that a visitor's
+                browser has already downloaded and cached the Bootstrap file
+                from visiting another website. In that case, the browser does
+                not need to download it again, making your page load even
+                faster.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== GRID SECTION ========== -->
+        <h2>The 12-Column Grid System</h2>
+        <p>
+            The most important feature of Bootstrap is its
+            <strong>12-column grid system</strong>. The page width is divided
+            into 12 equal columns, and you specify how many columns each
+            element should span. This makes it easy to create layouts that
+            are proportional and responsive.
+        </p>
+
+        <div class="diagram-box">
+            <div class="grid-visual">
+                <div class="grid-cell">1</div>
+                <div class="grid-cell">2</div>
+                <div class="grid-cell">3</div>
+                <div class="grid-cell">4</div>
+                <div class="grid-cell">5</div>
+                <div class="grid-cell">6</div>
+                <div class="grid-cell">7</div>
+                <div class="grid-cell">8</div>
+                <div class="grid-cell">9</div>
+                <div class="grid-cell">10</div>
+                <div class="grid-cell">11</div>
+                <div class="grid-cell">12</div>
+            </div>
+
+            <div class="grid-example">
+                <div class="grid-span span-blue" style="grid-column: span 6;">col-6</div>
+                <div class="grid-span span-dark" style="grid-column: span 6;">col-6</div>
+            </div>
+            <div class="grid-example">
+                <div class="grid-span span-blue" style="grid-column: span 4;">col-4</div>
+                <div class="grid-span span-dark" style="grid-column: span 4;">col-4</div>
+                <div class="grid-span span-grey" style="grid-column: span 4;">col-4</div>
+            </div>
+            <div class="grid-example">
+                <div class="grid-span span-blue" style="grid-column: span 8;">col-8</div>
+                <div class="grid-span span-dark" style="grid-column: span 4;">col-4</div>
+            </div>
+            <div class="grid-example">
+                <div class="grid-span span-blue" style="grid-column: span 3;">col-3</div>
+                <div class="grid-span span-dark" style="grid-column: span 6;">col-6</div>
+                <div class="grid-span span-grey" style="grid-column: span 3;">col-3</div>
+            </div>
+            <p class="caption">Bootstrap's 12-column grid with different column combinations</p>
+        </div>
+
+        <p>
+            The grid is used by wrapping elements in a structure of
+            <code>.container</code>, <code>.row</code>, and
+            <code>.col-*</code> classes:
+        </p>
+
+        <div class="code-block">&lt;div class="container"&gt;          &lt;!-- centred wrapper with max-width --&gt;
+  &lt;div class="row"&gt;              &lt;!-- horizontal flex row --&gt;
+    &lt;div class="col-md-6"&gt;       &lt;!-- takes 6/12 columns (half) on medium+ --&gt;
+      Left column content
+    &lt;/div&gt;
+    &lt;div class="col-md-6"&gt;       &lt;!-- takes the other half --&gt;
+      Right column content
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+
+        <h3>Responsive Breakpoints</h3>
+        <p>
+            The letters in column classes (sm, md, lg, xl, xxl) refer to
+            screen width breakpoints. Below the specified breakpoint, columns
+            automatically stack vertically (full width). Above it, they sit
+            side by side.
+        </p>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Class Prefix</th>
+                    <th>Screen Width</th>
+                    <th>Typical Device</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>col-</code></td><td>All sizes</td><td>Any device</td></tr>
+                <tr><td><code>col-sm-</code></td><td>576px and above</td><td>Large phones (landscape)</td></tr>
+                <tr><td><code>col-md-</code></td><td>768px and above</td><td>Tablets</td></tr>
+                <tr><td><code>col-lg-</code></td><td>992px and above</td><td>Laptops</td></tr>
+                <tr><td><code>col-xl-</code></td><td>1200px and above</td><td>Desktops</td></tr>
+                <tr><td><code>col-xxl-</code></td><td>1400px and above</td><td>Large desktops</td></tr>
+            </tbody>
+        </table>
+
+        <hr class="section-divider">
+
+        <!-- ========== COMPONENTS SECTION ========== -->
+        <h2>Components and Utility Classes</h2>
+
+        <h3>Components</h3>
+        <p>
+            Bootstrap comes with dozens of pre-built components. You use
+            them by applying the correct class names to your HTML:
+        </p>
+        <ul class="points">
+            <li><code>navbar</code> - responsive navigation bar with hamburger menu on small screens</li>
+            <li><code>card</code> - a bordered container for content with optional header and footer</li>
+            <li><code>alert</code> - coloured message boxes for info, warnings, errors, success</li>
+            <li><code>btn</code> - styled buttons in various colours (btn-primary, btn-danger, btn-success)</li>
+            <li><code>form-control</code> - styled text inputs with consistent sizing</li>
+            <li><code>form-select</code> - styled dropdown menus</li>
+            <li><code>badge</code> - small labels for counts or status indicators</li>
+            <li><code>modal</code> - popup dialogs</li>
+        </ul>
+
+        <h3>Utility Classes</h3>
+        <p>
+            Utility classes are single-purpose classes that handle one
+            specific thing. They let you make quick adjustments without
+            writing custom CSS:
+        </p>
+        <ul class="points">
+            <li><code>mt-3</code>, <code>mb-3</code>, <code>ms-3</code>, <code>me-3</code> - margin (top, bottom, start, end). Scale from 0 to 5</li>
+            <li><code>p-4</code>, <code>pt-2</code>, <code>px-3</code> - padding in various directions</li>
+            <li><code>text-center</code>, <code>text-start</code>, <code>text-end</code> - text alignment</li>
+            <li><code>d-flex</code>, <code>d-none</code>, <code>d-block</code> - display properties</li>
+            <li><code>bg-light</code>, <code>bg-dark</code>, <code>bg-primary</code> - background colours</li>
+            <li><code>text-muted</code>, <code>text-white</code> - text colours</li>
+            <li><code>fw-bold</code>, <code>fs-5</code> - font weight and size</li>
+            <li><code>shadow-sm</code>, <code>rounded</code> - box shadow and border radius</li>
+        </ul>
+
+        <hr class="section-divider">
+
+        <!-- ========== CONTINUITY NOTE ========== -->
+        <h2>Continuity: The Same Registration Form in Bootstrap</h2>
+        <p>
+            Throughout this portfolio, we have been building and evolving
+            the same registration form to demonstrate each technology:
+        </p>
+        <ul class="points">
+            <li><strong>HTML section</strong> - the form was built with pure HTML, no styling at all, showing raw browser defaults</li>
+            <li><strong>CSS section</strong> - the same form was styled with custom CSS, adding colours, spacing, focus effects, and a polished appearance</li>
+            <li><strong>This section</strong> - the same form is rebuilt using only Bootstrap classes, demonstrating how a framework can replace custom CSS entirely</li>
+            <li><strong>JavaScript section</strong> - the same form will gain real-time validation, showing how JavaScript adds behaviour on top of structure and styling</li>
+        </ul>
+        <p>
+            The Bootstrap demo page below includes a registration-style
+            contact form. Notice that the inputs are styled using
+            <code>form-control</code>, the dropdown uses
+            <code>form-select</code>, and the button uses
+            <code>btn btn-primary</code>. The layout uses
+            <code>col-md-6</code> to place first name and last name side by
+            side. None of this required writing custom CSS.
+        </p>
+
+        <h3>Comparing the Three Approaches</h3>
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Approach</th>
+                    <th>Input Styling</th>
+                    <th>Button Styling</th>
+                    <th>Layout</th>
+                    <th>Custom CSS Needed?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Raw HTML</td>
+                    <td>Browser default</td>
+                    <td>Browser default</td>
+                    <td>Single column, no control</td>
+                    <td>None</td>
+                </tr>
+                <tr>
+                    <td>Custom CSS</td>
+                    <td>Hand-written rules</td>
+                    <td>Hand-written rules</td>
+                    <td>Grid or flexbox (hand-coded)</td>
+                    <td>Yes, everything</td>
+                </tr>
+                <tr>
+                    <td>Bootstrap</td>
+                    <td><code>form-control</code> class</td>
+                    <td><code>btn btn-primary</code> class</td>
+                    <td><code>row</code> and <code>col-*</code> classes</td>
+                    <td>Almost none</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="section-divider">
+
+        <!-- ========== WORKING EXAMPLE ========== -->
+        <h2>Working Example: Full Bootstrap Page</h2>
+        <p>
+            The page below is built entirely with Bootstrap classes. It
+            includes a responsive navbar (resize your browser to see the
+            hamburger menu), three feature cards in a responsive grid, a
+            dismissible alert, and a registration-style form in a two-column
+            layout. The Bootstrap CSS and JavaScript files are loaded via CDN
+            links in the HTML head and body.
+        </p>
+
+        <div class="code-block">&lt;!-- Bootstrap CSS loaded via CDN in the head --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"&gt;
+
+&lt;!-- Three cards using the 12-column grid --&gt;
+&lt;div class="container my-4"&gt;
+  &lt;div class="row g-3"&gt;
+    &lt;div class="col-md-4"&gt;
+      &lt;div class="card"&gt;
+        &lt;div class="card-body"&gt;
+          &lt;h5 class="card-title"&gt;Grid System&lt;/h5&gt;
+          &lt;p class="card-text"&gt;12-column responsive layout&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Form using Bootstrap form classes --&gt;
+&lt;div class="row"&gt;
+  &lt;div class="col-md-6 mb-3"&gt;
+    &lt;label class="form-label"&gt;First Name&lt;/label&gt;
+    &lt;input type="text" class="form-control" placeholder="Jane"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bootstrap JS loaded via CDN before closing body --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"&gt;
+&lt;/script&gt;</div>
+
+        <iframe src="bootstrap-demo.html" class="demo-frame" height="620"
+                title="Bootstrap demo page"></iframe>
+
+        <h3>Bootstrap Classes Used in This Example</h3>
+        <ul class="points">
+            <li><code>navbar navbar-expand-lg navbar-dark bg-dark</code> creates the dark navigation bar that collapses into a hamburger menu on screens below the lg breakpoint</li>
+            <li><code>container</code> centres the content and sets a responsive max-width</li>
+            <li><code>row</code> and <code>col-md-4</code> create the three-card grid (each card takes 4/12 columns, one third of the row)</li>
+            <li><code>card</code> and <code>card-body</code> create bordered containers with internal padding</li>
+            <li><code>alert alert-info alert-dismissible</code> creates the blue info message with a close button</li>
+            <li><code>form-control</code> styles text inputs with consistent sizing, padding, and border</li>
+            <li><code>form-select</code> styles the dropdown menu</li>
+            <li><code>form-label</code> adds proper spacing above form inputs</li>
+            <li><code>btn btn-primary</code> creates the blue submit button</li>
+            <li><code>col-lg-5</code> and <code>col-lg-7</code> create the asymmetric two-column layout in the contact section</li>
+            <li><code>col-md-6</code> inside the form places first name and last name side by side</li>
+            <li><code>my-4</code>, <code>mt-2</code>, <code>mb-3</code>, <code>py-5</code>, <code>p-4</code> handle all spacing through utility classes</li>
+            <li><code>bg-light</code>, <code>bg-dark</code>, <code>text-white</code>, <code>text-muted</code>, <code>text-info</code> control background and text colours</li>
+        </ul>
+
+        <a href="bootstrap-demo.html" target="_blank" class="page-link">
+            Open Bootstrap demo in new tab
+        </a>
+
+    </main>
+
+    <footer>
+        <p>CET138 Full Stack Development - Portfolio Assignment</p>
+    </footer>
+
+</body>
+</html>

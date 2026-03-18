@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Full Stack Development</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* stack diagram */
+        .stack-diagram { max-width: 380px; margin: 18px 0; }
+        .stack-layer {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .stack-layer small {
+            display: block;
+            opacity: 0.75;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+        .layer-front { background-color: #3498db; border-radius: 6px 6px 0 0; }
+        .layer-back { background-color: #2c3e50; }
+        .layer-db { background-color: #1a252f; border-radius: 0 0 6px 6px; }
+
+        /* request flow diagram */
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .flow-step {
+            background-color: #f7f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 14px 18px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #2c3e50;
+            min-width: 120px;
+        }
+        .flow-step small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 3px;
+        }
+        .flow-step.highlight {
+            background-color: #2c3e50;
+            color: white;
+            border-color: #2c3e50;
+        }
+        .flow-step.highlight small {
+            color: #bdc3c7;
+        }
+        .flow-arrow {
+            font-size: 1.2rem;
+            color: #bbb;
+            padding: 0 6px;
+        }
+
+        /* analogy boxes */
+        .analogy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 18px 0;
+        }
+        .analogy-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+        .analogy-box .label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .analogy-box .tech {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+        .analogy-box .desc {
+            font-size: 0.84rem;
+            color: #777;
+        }
+        @media (max-width: 600px) {
+            .analogy-grid { grid-template-columns: 1fr; }
+            .flow-diagram { flex-direction: column; gap: 4px; }
+            .flow-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fullstack.html" class="active">Full Stack</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="bootstrap.html">Bootstrap</a></li>
+            <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>What is Full Stack Development?</h1>
+        <p>Understanding how every layer of a web application connects and works together.</p>
+    </header>
+
+    <main class="content">
+
+                <figure class="page-image">
+            <img src="images/fullstack.png"
+                 alt="A developer workspace showing code on multiple screens, representing full stack development">
+            <figcaption>Full stack development involves working across every layer of a web application</figcaption>
+        </figure>
+        <h2>Definition</h2>
+        <p>
+            Full stack development refers to the practice of building and
+            maintaining all parts of a web application. This includes the
+            <strong>front-end</strong> (what the user sees and interacts with
+            in their browser), the <strong>back-end</strong> (the server-side
+            code that processes requests and handles logic), and the
+            <strong>database</strong> (where all persistent data is stored
+            and retrieved).
+        </p>
+        <p>
+            A full stack developer is someone who has the skills and knowledge
+            to work across all three of these layers. This does not mean they
+            are an expert in every single technology available. Rather, it
+            means they understand how each layer functions, how they
+            communicate with each other, and how to build or debug code at
+            any point in the chain. They can take a project from an empty
+            folder to a working, deployed application.
+        </p>
+        <p>
+            The term "stack" refers to the combination of technologies used
+            together to build an application. For example, one team might use
+            React for the front-end, Node.js for the back-end, and MongoDB
+            for the database. Another team might use HTML/CSS with PHP and
+            MySQL. Both are valid stacks, and a full stack developer is
+            comfortable working with whichever technologies the project
+            requires.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>In simple terms:</strong> A full stack developer can
+                build the part of the website you see, the server that powers
+                it, and the database that stores its data. They understand the
+                full picture, not just one piece.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== THREE LAYERS ========== -->
+        <h2>The Three Layers of a Web Application</h2>
+        <p>
+            Every web application, whether it is a simple blog or a complex
+            online banking system, is built from three fundamental layers.
+            Each layer has a distinct responsibility, and they must work
+            together seamlessly for the application to function.
+        </p>
+
+        <div class="two-col">
+            <div>
+                <div class="diagram-box">
+                    <div class="stack-diagram">
+                        <div class="stack-layer layer-front">
+                            Front-End (Client Side)
+                            <small>HTML / CSS / JavaScript / React / Vue</small>
+                        </div>
+                        <div class="stack-layer layer-back">
+                            Back-End (Server Side)
+                            <small>Node.js / Python / PHP / Java / C#</small>
+                        </div>
+                        <div class="stack-layer layer-db">
+                            Database Layer
+                            <small>MySQL / PostgreSQL / MongoDB / SQLite</small>
+                        </div>
+                    </div>
+                    <p class="caption">The three core layers of a web application</p>
+                </div>
+            </div>
+            <div>
+                <p>
+                    The diagram on the left shows the three layers stacked on
+                    top of each other. This is a common way to visualise web
+                    application architecture.
+                </p>
+                <p>
+                    The front-end sits at the top because it is the layer
+                    closest to the user. It runs in the user's web browser.
+                    The back-end sits in the middle because it acts as the
+                    bridge between what the user sees and where the data
+                    lives. The database sits at the bottom because it is
+                    the foundation that holds all the persistent information.
+                </p>
+                <p>
+                    Data flows between these layers through a series of
+                    requests and responses. The user interacts with the
+                    front-end, which sends requests to the back-end, which
+                    queries the database, and then the response travels back
+                    up through the same chain.
+                </p>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== FRONT-END ========== -->
+        <h2>Layer 1: The Front-End (Client Side)</h2>
+        <p>
+            The front-end is everything the user directly sees and interacts
+            with in their web browser. When you visit any website, every
+            button you click, every form you fill in, every image you see,
+            every animation that plays, and every piece of text you read is
+            part of the front-end.
+        </p>
+        <p>
+            The front-end is built using three core technologies that work
+            together:
+        </p>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Technology</th>
+                    <th>Role</th>
+                    <th>Analogy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>HTML</strong></td>
+                    <td>Defines the structure and content of the page (headings, paragraphs, images, forms, links)</td>
+                    <td>The skeleton and organs of a body</td>
+                </tr>
+                <tr>
+                    <td><strong>CSS</strong></td>
+                    <td>Controls the visual appearance (colours, fonts, spacing, layout, animations)</td>
+                    <td>The skin, clothes, and overall appearance</td>
+                </tr>
+                <tr>
+                    <td><strong>JavaScript</strong></td>
+                    <td>Adds behaviour and interactivity (responding to clicks, validating forms, updating content dynamically)</td>
+                    <td>The muscles and nervous system that allow movement and reaction</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            In modern development, teams often use front-end frameworks and
+            libraries to manage complex user interfaces more efficiently.
+            Popular choices include <strong>React</strong> (developed by
+            Meta/Facebook), <strong>Angular</strong> (developed by Google),
+            and <strong>Vue.js</strong> (an independent open-source project).
+            These frameworks build on top of HTML, CSS, and JavaScript. They
+            do not replace them. Understanding the core technologies is
+            essential before working with any framework.
+        </p>
+        <p>
+            The front-end code runs entirely in the user's browser. When
+            someone visits a website, their browser downloads the HTML, CSS,
+            and JavaScript files from the server and then renders them
+            locally. This means the front-end code is visible to anyone who
+            opens the browser's developer tools. Nothing on the front-end
+            is truly hidden from the user, which is why sensitive logic
+            (like password checking or payment processing) must be handled
+            on the back-end.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>Key point:</strong> The front-end is what the user
+                sees. It runs in the browser. It is built with HTML, CSS,
+                and JavaScript. It cannot be trusted with sensitive data
+                because the user can inspect and modify it.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== BACK-END ========== -->
+        <h2>Layer 2: The Back-End (Server Side)</h2>
+        <p>
+            The back-end is the server-side part of a web application. It
+            runs on a remote server (a computer connected to the internet
+            that is always running and waiting for requests). The user never
+            sees the back-end code directly. Its job is to receive requests
+            from the front-end, process them, interact with the database if
+            necessary, and send back a response.
+        </p>
+        <p>
+            The back-end handles the logic and rules that make the
+            application work. For example:
+        </p>
+        <ul class="points">
+            <li>When a user submits a login form, the back-end checks the
+                username and password against the database</li>
+            <li>When a user places an order on a shopping site, the back-end
+                calculates the total, applies discounts, processes the
+                payment, and saves the order to the database</li>
+            <li>When a social media feed loads, the back-end queries the
+                database for the latest posts and sends them to the
+                front-end as data</li>
+            <li>When a user uploads a profile picture, the back-end receives
+                the file, validates it, resizes it, and stores it</li>
+            <li>When an API request comes from a mobile app, the back-end
+                authenticates the request, fetches the data, and returns
+                it in JSON format</li>
+        </ul>
+        <p>
+            The back-end is written in a server-side programming language.
+            There are many options, and different companies choose different
+            tools based on their needs:
+        </p>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Language</th>
+                    <th>Common Framework</th>
+                    <th>Used By</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>JavaScript</td>
+                    <td>Node.js with Express</td>
+                    <td>Netflix, PayPal, LinkedIn</td>
+                </tr>
+                <tr>
+                    <td>Python</td>
+                    <td>Django, Flask</td>
+                    <td>Instagram, Spotify, Reddit</td>
+                </tr>
+                <tr>
+                    <td>PHP</td>
+                    <td>Laravel</td>
+                    <td>WordPress, Facebook (originally)</td>
+                </tr>
+                <tr>
+                    <td>Java</td>
+                    <td>Spring Boot</td>
+                    <td>Amazon, Google, many banks</td>
+                </tr>
+                <tr>
+                    <td>C#</td>
+                    <td>ASP.NET</td>
+                    <td>Microsoft, Stack Overflow</td>
+                </tr>
+                <tr>
+                    <td>Ruby</td>
+                    <td>Ruby on Rails</td>
+                    <td>GitHub, Shopify, Airbnb (originally)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            The back-end also handles <strong>APIs</strong> (Application
+            Programming Interfaces). An API is a set of rules that allows
+            different software systems to communicate. For example, a weather
+            website might use an API to fetch weather data from an external
+            service, or a mobile app might use an API to communicate with the
+            same back-end that the website uses. Most modern APIs use a format
+            called <strong>REST</strong> (Representational State Transfer) and
+            send data in <strong>JSON</strong> (JavaScript Object Notation)
+            format.
+        </p>
+
+        <div class="info-box">
+            <p>
+                <strong>Key point:</strong> The back-end runs on a server,
+                not in the browser. It handles business logic, authentication,
+                data processing, and communication with the database. The
+                user never sees back-end code.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== DATABASE ========== -->
+        <h2>Layer 3: The Database</h2>
+        <p>
+            The database is where all of the application's data is stored
+            permanently. Without a database, every time the server restarted
+            or the user refreshed the page, all information would be lost.
+            The database provides <strong>persistence</strong>, meaning data
+            survives beyond a single session or page load.
+        </p>
+        <p>
+            Think about what a typical web application needs to store: user
+            accounts (names, emails, hashed passwords), posts or articles,
+            product listings, order histories, comments, settings,
+            preferences, uploaded files, and much more. All of this lives
+            in the database.
+        </p>
+        <p>
+            There are two main categories of database:
+        </p>
+
+        <div class="two-col">
+            <div>
+                <h3>SQL (Relational) Databases</h3>
+                <p>
+                    SQL databases store data in <strong>tables</strong> with
+                    rows and columns, similar to a spreadsheet. Each table
+                    represents a type of data (for example, a "users" table
+                    or a "products" table). Tables can be linked together
+                    through relationships (hence "relational").
+                </p>
+                <p>
+                    You interact with SQL databases using a language called
+                    <strong>SQL</strong> (Structured Query Language). For
+                    example, to get all users named "John", you would write:
+                </p>
+                <div class="code-block">SELECT * FROM users
+WHERE first_name = 'John';</div>
+                <p>
+                    SQL databases are ideal when your data has a clear,
+                    predictable structure and when you need strong consistency
+                    (for example, in banking or inventory systems).
+                </p>
+                <p>
+                    <strong>Examples:</strong> MySQL, PostgreSQL, SQLite,
+                    Microsoft SQL Server, Oracle
+                </p>
+            </div>
+            <div>
+                <h3>NoSQL (Non-Relational) Databases</h3>
+                <p>
+                    NoSQL databases store data in more flexible formats,
+                    typically as <strong>documents</strong> (similar to JSON
+                    objects). There are no rigid tables or schemas. Each
+                    document can have different fields, making NoSQL
+                    databases very adaptable.
+                </p>
+                <p>
+                    For example, a user document in MongoDB might look like
+                    this:
+                </p>
+                <div class="code-block">{
+  "name": "John Smith",
+  "email": "john@mail.com",
+  "age": 25,
+  "hobbies": ["coding", "reading"]
+}</div>
+                <p>
+                    NoSQL databases are good for applications where the data
+                    structure might change frequently or where you need to
+                    handle large volumes of data with high speed (for
+                    example, social media feeds or real-time analytics).
+                </p>
+                <p>
+                    <strong>Examples:</strong> MongoDB, Firebase, CouchDB,
+                    Redis, DynamoDB
+                </p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <p>
+                <strong>Key point:</strong> The database stores data
+                permanently. SQL databases use structured tables. NoSQL
+                databases use flexible documents. The back-end communicates
+                with the database to read, create, update, and delete data.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== HTTP REQUEST FLOW ========== -->
+        <h2>How a Web Request Works (HTTP Flow)</h2>
+        <p>
+            Every time you visit a web page, a specific chain of events
+            happens behind the scenes. Understanding this flow is fundamental
+            to full stack development because it shows how the three layers
+            communicate.
+        </p>
+
+        <div class="diagram-box">
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    User
+                    <small>Types URL or clicks link</small>
+                </div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-step">
+                    Browser
+                    <small>Sends HTTP request</small>
+                </div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-step highlight">
+                    Server
+                    <small>Processes the request</small>
+                </div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-step highlight">
+                    Database
+                    <small>Returns requested data</small>
+                </div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-step">
+                    Browser
+                    <small>Renders the response</small>
+                </div>
+            </div>
+            <p class="caption">Simplified HTTP request-response cycle</p>
+        </div>
+
+        <p>Here is what happens at each step, in detail:</p>
+        <ul class="points">
+            <li><strong>Step 1:</strong> The user types a URL (for example,
+                www.example.com/products) into the browser's address bar, or
+                they click a link on a page</li>
+            <li><strong>Step 2:</strong> The browser creates an HTTP request
+                and sends it over the internet to the web server. This
+                request includes the URL, the HTTP method (GET for fetching
+                data, POST for sending data), and any additional information
+                like cookies or form data</li>
+            <li><strong>Step 3:</strong> The server receives the request and
+                determines what to do with it. The back-end code looks at the
+                URL and method to decide which function should handle the
+                request (this is called "routing")</li>
+            <li><strong>Step 4:</strong> If the server needs data (for example,
+                a list of products), it sends a query to the database. The
+                database processes the query and returns the results to the
+                server</li>
+            <li><strong>Step 5:</strong> The server takes the data and builds
+                an HTTP response. This might be a complete HTML page, or it
+                might be raw data in JSON format (for APIs). The response
+                includes a status code (200 for success, 404 for not found,
+                500 for server error)</li>
+            <li><strong>Step 6:</strong> The browser receives the response. If
+                it is an HTML page, the browser parses the HTML, loads any
+                CSS and JavaScript files, and renders the page on screen. The
+                user now sees and can interact with the content</li>
+        </ul>
+
+        <p>
+            This entire process typically happens in a fraction of a second.
+            A full stack developer needs to understand every step so they can
+            identify and fix issues anywhere in the chain.
+        </p>
+
+        <hr class="section-divider">
+
+        <!-- ========== RESTAURANT ANALOGY ========== -->
+        <h2>The Restaurant Analogy</h2>
+        <p>
+            One of the most common ways to explain full stack development
+            is through a restaurant analogy. It helps to visualise how the
+            three layers relate to each other in a real-world setting.
+        </p>
+
+        <div class="analogy-grid">
+            <div class="analogy-box">
+                <div class="label">Front-End</div>
+                <div class="tech">The Dining Room</div>
+                <div class="desc">
+                    What the customer sees: the tables, the menu, the decor,
+                    the plates. The customer interacts with the waiter here.
+                    This is the user interface.
+                </div>
+            </div>
+            <div class="analogy-box">
+                <div class="label">Back-End</div>
+                <div class="tech">The Kitchen</div>
+                <div class="desc">
+                    Where the real work happens. The chefs receive orders,
+                    follow recipes, prepare food, and handle the logic.
+                    The customer never sees the kitchen.
+                </div>
+            </div>
+            <div class="analogy-box">
+                <div class="label">Database</div>
+                <div class="tech">The Pantry / Storage</div>
+                <div class="desc">
+                    Where all the ingredients are kept. The kitchen pulls
+                    items from the pantry when needed. Without stock in
+                    the pantry, nothing can be cooked.
+                </div>
+            </div>
+        </div>
+
+        <p>
+            In this analogy, the <strong>waiter</strong> acts like the HTTP
+            protocol -- carrying requests from the customer (front-end) to the
+            kitchen (back-end) and bringing back the finished dish (the
+            response). The waiter does not cook the food or store the
+            ingredients. They are simply the messenger between the two sides.
+        </p>
+        <p>
+            A full stack developer is like someone who can work in all three
+            areas. They can design the dining room layout (front-end), cook
+            the meals (back-end), and organise the pantry (database). They
+            may not be the best chef or the best interior designer, but they
+            can do a competent job in every area and understand how the whole
+            restaurant operates.
+        </p>
+
+        <hr class="section-divider">
+
+        <!-- ========== TECHNOLOGY STACKS ========== -->
+        <h2>Common Technology Stacks</h2>
+        <p>
+            A "technology stack" (or just "stack") is the specific combination
+            of tools and languages a team uses to build their application.
+            Companies choose their stack based on project requirements, team
+            expertise, performance needs, and other factors. Here are some
+            of the most widely used stacks:
+        </p>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Stack Name</th>
+                    <th>Technologies</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>MERN</strong></td>
+                    <td>MongoDB, Express.js, React, Node.js</td>
+                    <td>JavaScript across all layers. Very popular for modern web apps and startups</td>
+                </tr>
+                <tr>
+                    <td><strong>MEAN</strong></td>
+                    <td>MongoDB, Express.js, Angular, Node.js</td>
+                    <td>Similar to MERN but uses Angular instead of React for the front-end</td>
+                </tr>
+                <tr>
+                    <td><strong>LAMP</strong></td>
+                    <td>Linux, Apache, MySQL, PHP</td>
+                    <td>One of the oldest and most established stacks. Powers WordPress and many legacy systems</td>
+                </tr>
+                <tr>
+                    <td><strong>PERN</strong></td>
+                    <td>PostgreSQL, Express.js, React, Node.js</td>
+                    <td>Like MERN but uses PostgreSQL (SQL) instead of MongoDB (NoSQL)</td>
+                </tr>
+                <tr>
+                    <td><strong>Django Stack</strong></td>
+                    <td>Python, Django, PostgreSQL</td>
+                    <td>Python-based. Known for rapid development. Used by Instagram and Pinterest</td>
+                </tr>
+                <tr>
+                    <td><strong>.NET Stack</strong></td>
+                    <td>C#, ASP.NET, SQL Server</td>
+                    <td>Microsoft ecosystem. Common in enterprise and corporate environments</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            The choice of stack does not make one application better than
+            another. What matters is that the developer understands the
+            principles behind each layer. The concepts of front-end, back-end,
+            and database remain the same regardless of which specific tools
+            are used.
+        </p>
+
+        <hr class="section-divider">
+
+        <!-- ========== SUMMARY ========== -->
+        <h2>Summary</h2>
+        <p>
+            Full stack development is about understanding the complete
+            architecture of a web application. A full stack developer can:
+        </p>
+        <ul class="points">
+            <li>Build user interfaces with HTML, CSS, and JavaScript (front-end)</li>
+            <li>Write server-side logic to handle requests, authentication, and business rules (back-end)</li>
+            <li>Design database schemas, write queries, and manage data storage (database)</li>
+            <li>Understand how HTTP requests and responses connect the front-end to the back-end</li>
+            <li>Deploy and maintain the application on a live server</li>
+            <li>Debug problems at any layer of the stack</li>
+        </ul>
+        <p>
+            The rest of this portfolio focuses on the front-end technologies
+            (HTML, CSS, JavaScript, and Bootstrap) with working examples
+            that demonstrate each one.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>CET138 Full Stack Development - Portfolio Assignment</p>
+    </footer>
+
+</body>
+</html>

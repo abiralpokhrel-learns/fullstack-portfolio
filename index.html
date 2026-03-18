@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* student info section */
+        .student-info {
+            background-color: #f7f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 28px 30px;
+            margin: 30px 0;
+        }
+
+        .student-info h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .info-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .info-table td {
+            padding: 10px 0;
+            vertical-align: top;
+            font-size: 0.92rem;
+        }
+
+        .info-table td:first-child {
+            width: 180px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .info-table td:last-child {
+            color: #333;
+            font-weight: 600;
+        }
+
+        @media (max-width: 500px) {
+            .info-table td:first-child {
+                width: 130px;
+                font-size: 0.84rem;
+            }
+            .info-table td:last-child {
+                font-size: 0.84rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="fullstack.html">Full Stack</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="bootstrap.html">Bootstrap</a></li>
+            <li><a href="javascript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>Full Stack Development Portfolio</h1>
+        <p>
+            A collection of working examples and written explanations
+            covering the core web development technologies.
+        </p>
+    </header>
+
+    <main class="content">
+
+        <!-- ========== STUDENT INFO SECTION ========== -->
+        <div class="student-info">
+            <h3>Student Information</h3>
+            <table class="info-table">
+                <tr>
+                    <td>Student Name</td>
+                    <td>Abiral Pokhrel</td>
+                </tr>
+                <tr>
+                    <td>Registration No.</td>
+                    <td>240833172</td>
+                </tr>
+                <tr>
+                    <td>Canvas ID</td>
+                    <td>bj03gk</td>
+                </tr>
+                <tr>
+                    <td>University</td>
+                    <td>University of Sunderland</td>
+                </tr>
+                <tr>
+                    <td>Programme</td>
+                    <td>BSc (Hons) Computer Systems Engineering</td>
+                </tr>
+                <tr>
+                    <td>Module</td>
+                    <td>CET138 Full Stack Development</td>
+                </tr>
+            </table>
+        </div>
+
+       
+        <!-- ========== SECTIONS ========== -->
+        <h3>Portfolio Sections</h3>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>What is Full Stack Development?</h3>
+                <p>
+                    A detailed explanation of the three layers of a web
+                    application (front-end, back-end, database), how they
+                    communicate, common technology stacks, and the role
+                    of a full stack developer.
+                </p>
+                <a href="fullstack.html">View section</a>
+            </div>
+
+            <div class="card">
+                <h3>HTML</h3>
+                <p>
+                    The markup language that provides structure to every web
+                    page. Includes a working registration form example built
+                    with pure HTML and no styling.
+                </p>
+                <a href="html.html">View section</a>
+            </div>
+
+            <div class="card">
+                <h3>CSS</h3>
+                <p>
+                    The language that controls visual appearance. Includes the
+                    same form from the HTML section, now styled with CSS, shown
+                    in a side-by-side comparison.
+                </p>
+                <a href="css.html">View section</a>
+            </div>
+
+            <div class="card">
+                <h3>Bootstrap Framework</h3>
+                <p>
+                    A popular CSS framework for building responsive layouts
+                    quickly. Includes a full working page built entirely with
+                    Bootstrap classes.
+                </p>
+                <a href="bootstrap.html">View section</a>
+            </div>
+
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>
+                    The programming language that makes pages interactive.
+                    Includes four working demos: a colour changer, a counter,
+                    a to-do list, and real-time form validation.
+                </p>
+                <a href="javascript.html">View section</a>
+            </div>
+        </div>
+
+        <!-- ========== TECH USED ========== -->
+        <h3>Technologies Used in This Portfolio</h3>
+        <ul class="points">
+            <li>HTML for page structure and semantic content</li>
+            <li>CSS for visual styling, layout, and responsive design</li>
+            <li>JavaScript (vanilla, no libraries) for interactivity and validation</li>
+            <li>Bootstrap 5 framework for the responsive demo page</li>
+            <li>Google Fonts (Inter) for consistent, professional typography</li>
+        </ul>
+
+    </main>
+
+    <footer>
+        <p>CET138 Full Stack Development - Portfolio Assignment</p>
+    </footer>
+
+</body>
+</html>

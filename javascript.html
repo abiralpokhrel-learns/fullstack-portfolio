@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    
+        <style>
+        .reg-form label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .reg-form input,
+        .reg-form select,
+        .reg-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background: #f8fafc;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .reg-form input:focus,
+        .reg-form select:focus,
+        .reg-form textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: #fff;
+        }
+        .reg-form textarea { resize: vertical; }
+        .reg-form input.valid { border-color: #10b981; background: #fff; }
+        .reg-form input.invalid { border-color: #ef4444; background: #fff; }
+        .reg-form select.valid { border-color: #10b981; background: #fff; }
+        .reg-form select.invalid { border-color: #ef4444; background: #fff; }
+        .reg-form textarea.valid { border-color: #10b981; background: #fff; }
+        .reg-form .field { margin-bottom: 18px; }
+        .reg-form .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 500px) {
+            .reg-form .field-row { grid-template-columns: 1fr; }
+        }
+
+        .hint { font-size: 0.78rem; margin-top: 3px; min-height: 16px; }
+        .hint.err { color: #ef4444; }
+        .hint.ok { color: #10b981; }
+
+        .strength-bar {
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .strength-bar .fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .char-count {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            text-align: right;
+            margin-top: 3px;
+        }
+        .char-count.warn { color: #ef4444; }
+
+        .pass-wrapper { position: relative; }
+        .pass-wrapper input { padding-right: 65px; }
+        .toggle-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            color: #94a3b8;
+            cursor: pointer;
+            font-family: inherit;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .toggle-btn:hover { border-color: #6366f1; color: #6366f1; }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .check-row input { width: auto; accent-color: #6366f1; }
+        .check-row label { font-weight: 400; margin-bottom: 0; }
+
+        .radio-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .radio-row label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+        .radio-row input { width: auto; accent-color: #6366f1; }
+
+        .btn-row { display: flex; gap: 10px; margin-top: 6px; }
+        .btn-submit {
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            padding: 11px 28px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover { background-color: #4f46e5; }
+        .btn-reset {
+            background: white;
+            color: #94a3b8;
+            border: 1px solid #cbd5e1;
+            padding: 11px 24px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .btn-reset:hover { border-color: #ef4444; color: #ef4444; }
+
+        .form-result {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            display: none;
+        }
+        .form-result.pass {
+            background-color: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+        .form-result.fail {
+            background-color: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fullstack.html">Full Stack</a></li>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="bootstrap.html">Bootstrap</a></li>
+            <li><a href="javascript.html" class="active">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>JavaScript</h1>
+        <p>The programming language that makes web pages interactive and dynamic.</p>
+    </header>
+
+    <main class="content">
+                <figure class="page-image">
+            <img src="images/javascript.jpg"
+                 alt="JavaScript code on a dark editor screen showing functions and variables">
+            <figcaption>JavaScript is the programming language that adds interactivity and behaviour to web pages</figcaption>
+        </figure>
+
+        <h2>What is JavaScript?</h2>
+        <p>
+            JavaScript is the <strong>programming language of the web</strong>.
+            It is the third core technology of front-end development, alongside
+            HTML and CSS. While HTML defines the structure of a page and CSS
+            defines its appearance, JavaScript defines its
+            <strong>behaviour</strong>: how the page responds to user actions,
+            how content changes dynamically, and how data is processed in
+            the browser.
+        </p>
+        <p>
+            Unlike HTML and CSS, JavaScript is a fully-fledged programming
+            language. It has variables, data types, functions, conditionals,
+            loops, objects, arrays, and all the constructs you would expect
+            in any programming language. It can run in the browser (client-side)
+            and, with Node.js, also on a server (server-side).
+        </p>
+        <p>
+            JavaScript allows you to do things that HTML and CSS simply
+            cannot do on their own:
+        </p>
+        <ul class="points">
+            <li>Validate a form in real time as the user types, showing
+                error or success messages instantly without reloading the page</li>
+            <li>Show or hide elements on the page based on user actions</li>
+            <li>Update content dynamically (for example, loading new posts
+                on a social media feed as you scroll down)</li>
+            <li>Create interactive elements like dropdown menus, tabs,
+                image sliders, and modal popups</li>
+            <li>Communicate with servers using AJAX or the Fetch API to
+                send and receive data in the background</li>
+            <li>Store data temporarily in the browser using localStorage
+                or sessionStorage</li>
+            <li>Count characters, check password strength, toggle visibility,
+                and provide instant feedback on user input</li>
+        </ul>
+
+        <hr class="section-divider">
+
+        <h2>Key JavaScript Concepts</h2>
+
+        <h3>Variables and Data Types</h3>
+        <p>
+            Variables are containers for storing data. In JavaScript, you
+            declare variables using <code>let</code> (can be changed later),
+            <code>const</code> (cannot be changed), or <code>var</code>
+            (older method, still works but <code>let</code> and
+            <code>const</code> are preferred).
+        </p>
+        <div class="code-block">let name = "Jane";         // string (text)
+let age = 22;              // number
+let isStudent = true;      // boolean (true or false)
+const PI = 3.14159;        // constant, cannot be reassigned
+let colours = ["red", "green", "blue"];  // array (ordered list)
+let user = {               // object (key-value pairs)
+    name: "Jane",
+    age: 22,
+    role: "student"
+};</div>
+
+        <h3>Functions</h3>
+        <p>
+            Functions are reusable blocks of code. You define a function once
+            and then call it whenever you need it. Functions can accept
+            parameters (inputs) and return values (outputs).
+        </p>
+        <div class="code-block">// define a function
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// call the function
+let message = greet("Jane");  // message is now "Hello, Jane!"</div>
+
+        <h3>DOM Manipulation</h3>
+        <p>
+            The DOM (Document Object Model) is the browser's representation
+            of the HTML page as a tree of objects. JavaScript can access and
+            modify any part of this tree, which means it can change the
+            content, structure, and style of a page after it has loaded.
+        </p>
+        <div class="code-block">// select an element by its ID
+let heading = document.getElementById("main-title");
+
+// change its text content
+heading.textContent = "New Title";
+
+// change its CSS style
+heading.style.color = "blue";
+
+// add a CSS class
+heading.classList.add("highlighted");</div>
+
+        <h3>Event Listeners</h3>
+        <p>
+            Event listeners let you run code when a specific action happens.
+            This is how JavaScript responds to user interaction. Common
+            events include <code>click</code>, <code>input</code> (typing),
+            <code>submit</code> (form submission), <code>change</code>
+            (dropdown selection), and <code>keydown</code> (pressing a key).
+        </p>
+        <div class="code-block">let button = document.getElementById("myButton");
+
+// run this function whenever the button is clicked
+button.addEventListener("click", function() {
+    alert("Button was clicked!");
+});
+
+// run this function whenever the user types in an input
+let input = document.getElementById("myInput");
+
+input.addEventListener("input", function() {
+    console.log("User typed: " + input.value);
+});</div>
+
+        <h3>Conditionals</h3>
+        <p>
+            Conditionals let your code make decisions. The <code>if/else</code>
+            statement checks a condition and runs different code depending on
+            whether it is true or false.
+        </p>
+        <div class="code-block">let password = "hello123";
+
+if (password.length < 8) {
+    console.log("Too short");
+} else if (!/\d/.test(password)) {
+    console.log("Needs a number");
+} else {
+    console.log("Strong enough");
+}</div>
+
+        <h3>Regular Expressions</h3>
+        <p>
+            Regular expressions (regex) are patterns used to match text.
+            They are especially useful for validating user input like email
+            addresses, phone numbers, or passwords.
+        </p>
+        <div class="code-block">// check if a string contains at least one digit
+let hasNumber = /\d/.test("hello5");   // true
+
+// check if a string matches an email pattern
+let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let isValid = emailPattern.test("jane@example.com");  // true
+
+// check if a string contains only letters and spaces
+let namePattern = /^[a-zA-Z\s]+$/;
+let validName = namePattern.test("Jane Smith");  // true</div>
+
+        <hr class="section-divider">
+
+        <!-- ========== CONTINUITY ========== -->
+        <h2>Continuity: The Same Registration Form, Now Interactive</h2>
+        <p>
+            Throughout this portfolio, we have been building the same
+            registration form to demonstrate each technology:
+        </p>
+        <ul class="points">
+            <li><strong>HTML section</strong> - we built the form with pure HTML, showing raw structure with browser default styling</li>
+            <li><strong>CSS section</strong> - we applied custom CSS to the same form, transforming its visual appearance with colours, spacing, focus effects, and transitions</li>
+            <li><strong>Bootstrap section</strong> - we rebuilt the form using Bootstrap's pre-made classes, achieving a similar polished look without writing custom CSS</li>
+            <li><strong>This section</strong> - we take the CSS-styled version of the form and add JavaScript to make it fully interactive with real-time validation, a password strength meter, a character counter, a show/hide password toggle, and a complete submission check</li>
+        </ul>
+
+        <div class="info-box">
+            <p>
+                <strong>This demonstrates the role of each technology:</strong>
+                HTML provided the structure (the form fields exist). CSS
+                provided the appearance (the fields look polished). Now
+                JavaScript provides the behaviour (the fields respond to
+                user input with instant feedback). Each technology builds
+                on the one before it.
+            </p>
+        </div>
+
+        <hr class="section-divider">
+
+        <h2>JavaScript Features in This Form</h2>
+        <p>
+            The registration form below includes seven distinct JavaScript
+            features. Each one is explained with the relevant code
+            underneath the live demo.
+        </p>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Field</th>
+                    <th>JavaScript Concepts Used</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Real-time name validation</td>
+                    <td>Full Name</td>
+                    <td>Event listener, conditionals, DOM class manipulation</td>
+                </tr>
+                <tr>
+                    <td>Email format validation</td>
+                    <td>Email</td>
+                    <td>Regular expressions, pattern matching</td>
+                </tr>
+                <tr>
+                    <td>Phone number validation</td>
+                    <td>Phone</td>
+                    <td>Regex for digits, length checking</td>
+                </tr>
+                <tr>
+                    <td>Password strength meter</td>
+                    <td>Password</td>
+                    <td>Multiple regex tests, dynamic style changes, scoring logic</td>
+                </tr>
+                <tr>
+                    <td>Show/hide password toggle</td>
+                    <td>Password</td>
+                    <td>Changing input type attribute, click event</td>
+                </tr>
+                <tr>
+                    <td>Password match checking</td>
+                    <td>Confirm Password</td>
+                    <td>Comparing two input values</td>
+                </tr>
+                <tr>
+                    <td>Character counter</td>
+                    <td>About You (textarea)</td>
+                    <td>String length, updating text content on each keystroke</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="section-divider">
+
+        <!-- ========== LIVE FORM ========== -->
+        <h2>Working Example: Interactive Registration Form</h2>
+        <p>
+            This is the same registration form from previous sections. Try
+            typing in each field to see the real-time validation. The border
+            colour changes to green (valid) or red (invalid), and hint
+            messages appear below each field. Click the "show" button next
+            to the password field to toggle visibility. Watch the strength
+            bar fill as you make the password more complex. The character
+            counter tracks how many characters you have typed in the
+            "About You" field. The Submit button checks all fields at once.
+        </p>
+
+        <div class="demo-box">
+            <h4>Live Demo - type in the fields to see validation</h4>
+
+            <form class="reg-form" style="max-width: 480px;" onsubmit="event.preventDefault();">
+
+                <!-- Name -->
+                <div class="field">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="At least 2 characters, letters only">
+                    <div id="nameHint" class="hint"></div>
+                </div>
+
+                <!-- Email -->
+                <div class="field">
+                    <label for="reg-email">Email Address</label>
+                    <input type="text" id="reg-email" placeholder="e.g. name@example.com">
+                    <div id="emailHint" class="hint"></div>
+                </div>
+
+                <!-- Phone -->
+                <div class="field">
+                    <label for="reg-phone">Phone Number</label>
+                    <input type="text" id="reg-phone" placeholder="e.g. 07712345678 (11 digits UK format)">
+                    <div id="phoneHint" class="hint"></div>
+                </div>
+
+                <!-- Password with toggle -->
+                <div class="field">
+                    <label for="reg-pass">Password</label>
+                    <div class="pass-wrapper">
+                        <input type="password" id="reg-pass"
+                               placeholder="Min 8 chars, uppercase, number, symbol">
+                        <button type="button" class="toggle-btn" id="togglePass">show</button>
+                    </div>
+                    <div class="strength-bar">
+                        <div id="strengthFill" class="fill"></div>
+                    </div>
+                    <div id="passHint" class="hint"></div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="field">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" placeholder="Re-type your password">
+                    <div id="confirmHint" class="hint"></div>
+                </div>
+
+                <!-- Role dropdown -->
+                <div class="field">
+                    <label for="reg-role">Role</label>
+                    <select id="reg-role">
+                        <option value="">-- Select --</option>
+                        <option value="student">Student</option>
+                        <option value="developer">Developer</option>
+                        <option value="designer">Designer</option>
+                    </select>
+                    <div id="roleHint" class="hint"></div>
+                </div>
+
+                <!-- Experience radio -->
+                <div class="field">
+                    <label>Experience Level</label>
+                    <div class="radio-row">
+                        <label><input type="radio" name="exp" value="beginner"> Beginner</label>
+                        <label><input type="radio" name="exp" value="intermediate"> Intermediate</label>
+                        <label><input type="radio" name="exp" value="advanced"> Advanced</label>
+                    </div>
+                    <div id="expHint" class="hint"></div>
+                </div>
+
+                <!-- Bio textarea with character counter -->
+                <div class="field">
+                    <label for="reg-bio">About You</label>
+                    <textarea id="reg-bio" rows="3" maxlength="200"
+                              placeholder="Tell us about yourself (max 200 characters)"></textarea>
+                    <div class="char-count"><span id="bioCount">0</span> / 200</div>
+                </div>
+
+                <!-- Terms checkbox -->
+                <div class="check-row">
+                    <input type="checkbox" id="reg-terms">
+                    <label for="reg-terms">I agree to the terms and conditions</label>
+                </div>
+                <div id="termsHint" class="hint" style="margin-top: -14px; margin-bottom: 14px;"></div>
+
+                <!-- Buttons -->
+                <div class="btn-row">
+                    <button type="button" class="btn-submit" id="submitBtn">Submit</button>
+                    <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                </div>
+
+                <div id="formResult" class="form-result"></div>
+            </form>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ========== CODE EXPLANATIONS ========== -->
+        <h2>How Each Feature Works</h2>
+
+        <h3>1. Name Validation</h3>
+        <p>
+            The name field checks that the value is at least 2 characters
+            long and contains only letters and spaces. An event listener on
+            the <code>input</code> event fires every time the user types or
+            deletes a character. The function reads the current value, checks
+            it against the rules, and updates the hint text and CSS class.
+        </p>
+        <div class="code-block">var nameInput = document.getElementById('reg-name');
+var nameHint = document.getElementById('nameHint');
+
+nameInput.addEventListener('input', function() {
+    var value = nameInput.value.trim();
+    var lettersOnly = /^[a-zA-Z\s]+$/.test(value);
+
+    if (value.length === 0) {
+        nameHint.textContent = '';
+        nameInput.className = '';
+    } else if (value.length < 2) {
+        nameHint.textContent = 'Name must be at least 2 characters';
+        nameHint.className = 'hint err';
+        nameInput.className = 'invalid';
+    } else if (!lettersOnly) {
+        nameHint.textContent = 'Name should contain only letters';
+        nameHint.className = 'hint err';
+        nameInput.className = 'invalid';
+    } else {
+        nameHint.textContent = 'Looks good';
+        nameHint.className = 'hint ok';
+        nameInput.className = 'valid';
+    }
+});</div>
+
+        <h3>2. Email Validation</h3>
+        <p>
+            The email field uses a regular expression to check if the value
+            matches the pattern <em>something@something.something</em>. This
+            is a basic pattern check, not a full email specification test,
+            but it catches most common formatting errors.
+        </p>
+        <div class="code-block">var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+emailInput.addEventListener('input', function() {
+    var value = emailInput.value.trim();
+
+    if (!emailPattern.test(value)) {
+        emailHint.textContent = 'Please enter a valid email address';
+        emailInput.className = 'invalid';
+    } else {
+        emailHint.textContent = 'Valid email';
+        emailInput.className = 'valid';
+    }
+});</div>
+
+        <h3>3. Phone Number Validation</h3>
+        <p>
+            The phone field checks that the value contains only digits and
+            is exactly 11 characters long (standard UK mobile number format).
+        </p>
+        <div class="code-block">var digitsOnly = /^\d+$/.test(value);
+
+if (!digitsOnly) {
+    phoneHint.textContent = 'Phone number should contain only digits';
+} else if (value.length !== 11) {
+    phoneHint.textContent = 'Phone number should be 11 digits';
+} else {
+    phoneHint.textContent = 'Valid phone number';
+}</div>
+
+        <h3>4. Password Strength Meter</h3>
+        <p>
+            The password field calculates a strength score based on four
+            criteria: length (8+ characters), contains uppercase letter,
+            contains a number, and contains a special character. The score
+            determines the width and colour of the strength bar.
+        </p>
+        <div class="code-block">var strength = 0;
+
+if (value.length >= 8)          strength++;   // long enough
+if (/[A-Z]/.test(value))        strength++;   // has uppercase
+if (/\d/.test(value))           strength++;   // has number
+if (/[^A-Za-z0-9]/.test(value)) strength++;   // has special char
+
+// update the visual strength bar
+var colours = ['#ef4444', '#ef4444', '#f59e0b', '#10b981', '#10b981'];
+var widths  = ['0%', '25%', '50%', '75%', '100%'];
+
+strengthFill.style.width = widths[strength];
+strengthFill.style.backgroundColor = colours[strength];</div>
+
+        <h3>5. Show/Hide Password Toggle</h3>
+        <p>
+            A button next to the password field toggles the input type
+            between <code>password</code> (hidden) and <code>text</code>
+            (visible). This changes the input's <code>type</code> attribute
+            dynamically.
+        </p>
+        <div class="code-block">toggleBtn.addEventListener('click', function() {
+    if (passInput.type === 'password') {
+        passInput.type = 'text';        // show the password
+        toggleBtn.textContent = 'hide';
+    } else {
+        passInput.type = 'password';    // hide the password
+        toggleBtn.textContent = 'show';
+    }
+});</div>
+
+        <h3>6. Confirm Password Matching</h3>
+        <p>
+            The confirm password field compares its value to the original
+            password field. If they do not match, an error is shown.
+        </p>
+        <div class="code-block">confirmInput.addEventListener('input', function() {
+    if (confirmInput.value !== passInput.value) {
+        confirmHint.textContent = 'Passwords do not match';
+        confirmInput.className = 'invalid';
+    } else {
+        confirmHint.textContent = 'Passwords match';
+        confirmInput.className = 'valid';
+    }
+});</div>
+
+        <h3>7. Character Counter</h3>
+        <p>
+            The "About You" textarea has a character counter that updates on
+            every keystroke. When the user approaches the 200 character limit,
+            the counter changes colour to warn them.
+        </p>
+        <div class="code-block">bioInput.addEventListener('input', function() {
+    var count = bioInput.value.length;
+    bioCount.textContent = count;
+
+    if (count >= 180) {
+        bioCount.parentElement.className = 'char-count warn';
+    } else {
+        bioCount.parentElement.className = 'char-count';
+    }
+});</div>
+
+        <h3>8. Submit Button (Full Validation)</h3>
+        <p>
+            The submit button runs all validation checks at once. It only
+            shows a success message if every single field passes. Otherwise,
+            it lists which fields still have errors.
+        </p>
+        <div class="code-block">submitBtn.addEventListener('click', function() {
+    var nameOk    = nameInput.value.trim().length >= 2;
+    var emailOk   = emailPattern.test(emailInput.value.trim());
+    var phoneOk   = /^\d{11}$/.test(phoneInput.value.trim());
+    var passOk    = passInput.value.length >= 8;
+    var confirmOk = confirmInput.value === passInput.value;
+    var roleOk    = roleSelect.value !== '';
+    var termsOk   = termsCheck.checked;
+
+    if (nameOk &amp;&amp; emailOk &amp;&amp; phoneOk &amp;&amp; passOk &amp;&amp; confirmOk &amp;&amp; roleOk &amp;&amp; termsOk) {
+        // show success
+    } else {
+        // show list of errors
+    }
+});</div>
+
+        <hr class="section-divider">
+
+        <h2>Summary</h2>
+        <p>
+            This section completes the journey of our registration form
+            across all four front-end technologies:
+        </p>
+        <ul class="points">
+            <li><strong>HTML</strong> gave the form its structure: input fields, labels, dropdowns, buttons</li>
+            <li><strong>CSS</strong> gave the form its appearance: colours, spacing, rounded corners, focus effects</li>
+            <li><strong>Bootstrap</strong> showed how a framework can achieve similar styling with just class names</li>
+            <li><strong>JavaScript</strong> gave the form its behaviour: real-time validation, password strength, character counting, show/hide toggle, and submit checking</li>
+        </ul>
+        <p>
+            Together, these four technologies demonstrate the front-end side
+            of full stack development. Each layer builds on the previous one.
+            Without HTML, there is nothing to style. Without CSS, the page
+            looks plain. Without JavaScript, the page cannot respond to user
+            actions. A full stack developer understands all of these layers
+            and how they work together.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>CET138 Full Stack Development - Portfolio Assignment</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==========================================
+        // REGISTRATION FORM VALIDATION
+        // ==========================================
+
+        // grab all elements
+        var nameInput    = document.getElementById('reg-name');
+        var emailInput   = document.getElementById('reg-email');
+        var phoneInput   = document.getElementById('reg-phone');
+        var passInput    = document.getElementById('reg-pass');
+        var confirmInput = document.getElementById('reg-confirm');
+        var roleSelect   = document.getElementById('reg-role');
+        var bioInput     = document.getElementById('reg-bio');
+        var termsCheck   = document.getElementById('reg-terms');
+
+        var nameHint     = document.getElementById('nameHint');
+        var emailHint    = document.getElementById('emailHint');
+        var phoneHint    = document.getElementById('phoneHint');
+        var passHint     = document.getElementById('passHint');
+        var confirmHint  = document.getElementById('confirmHint');
+        var roleHint     = document.getElementById('roleHint');
+        var expHint      = document.getElementById('expHint');
+        var termsHint    = document.getElementById('termsHint');
+
+        var strengthFill = document.getElementById('strengthFill');
+        var bioCount     = document.getElementById('bioCount');
+        var toggleBtn    = document.getElementById('togglePass');
+        var submitBtn    = document.getElementById('submitBtn');
+        var resetBtn     = document.getElementById('resetBtn');
+        var formResult   = document.getElementById('formResult');
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+        // ---- 1. NAME VALIDATION ----
+        nameInput.addEventListener('input', function() {
+            var value = nameInput.value.trim();
+            var lettersOnly = /^[a-zA-Z\s]+$/.test(value);
+
+            if (value.length === 0) {
+                nameHint.textContent = '';
+                nameHint.className = 'hint';
+                nameInput.className = '';
+            } else if (value.length < 2) {
+                nameHint.textContent = 'Name must be at least 2 characters';
+                nameHint.className = 'hint err';
+                nameInput.className = 'invalid';
+            } else if (!lettersOnly) {
+                nameHint.textContent = 'Name should contain only letters and spaces';
+                nameHint.className = 'hint err';
+                nameInput.className = 'invalid';
+            } else {
+                nameHint.textContent = 'Looks good';
+                nameHint.className = 'hint ok';
+                nameInput.className = 'valid';
+            }
+        });
+
+
+        // ---- 2. EMAIL VALIDATION ----
+        emailInput.addEventListener('input', function() {
+            var value = emailInput.value.trim();
+
+            if (value.length === 0) {
+                emailHint.textContent = '';
+                emailHint.className = 'hint';
+                emailInput.className = '';
+            } else if (!emailPattern.test(value)) {
+                emailHint.textContent = 'Please enter a valid email address';
+                emailHint.className = 'hint err';
+                emailInput.className = 'invalid';
+            } else {
+                emailHint.textContent = 'Valid email';
+                emailHint.className = 'hint ok';
+                emailInput.className = 'valid';
+            }
+        });
+
+
+        // ---- 3. PHONE VALIDATION ----
+        phoneInput.addEventListener('input', function() {
+            var value = phoneInput.value.trim();
+            var digitsOnly = /^\d+$/.test(value);
+
+            if (value.length === 0) {
+                phoneHint.textContent = '';
+                phoneHint.className = 'hint';
+                phoneInput.className = '';
+            } else if (!digitsOnly) {
+                phoneHint.textContent = 'Phone number should contain only digits';
+                phoneHint.className = 'hint err';
+                phoneInput.className = 'invalid';
+            } else if (value.length !== 11) {
+                phoneHint.textContent = 'Phone number should be 11 digits (currently ' + value.length + ')';
+                phoneHint.className = 'hint err';
+                phoneInput.className = 'invalid';
+            } else {
+                phoneHint.textContent = 'Valid phone number';
+                phoneHint.className = 'hint ok';
+                phoneInput.className = 'valid';
+            }
+        });
+
+
+        // ---- 4. PASSWORD VALIDATION + STRENGTH METER ----
+        passInput.addEventListener('input', function() {
+            var value = passInput.value;
+            var strength = 0;
+
+            if (value.length >= 8)            strength++;
+            if (/[A-Z]/.test(value))          strength++;
+            if (/\d/.test(value))             strength++;
+            if (/[^A-Za-z0-9]/.test(value))   strength++;
+
+            var colours = ['#e74c3c', '#e74c3c', '#f39c12', '#27ae60', '#27ae60'];
+            var widths  = ['0%', '25%', '50%', '75%', '100%'];
+            var labels  = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+
+            strengthFill.style.width = widths[strength];
+            strengthFill.style.backgroundColor = colours[strength];
+
+            if (value.length === 0) {
+                passHint.textContent = '';
+                passHint.className = 'hint';
+                passInput.className = '';
+                strengthFill.style.width = '0%';
+            } else if (value.length < 8) {
+                passHint.textContent = 'Must be at least 8 characters';
+                passHint.className = 'hint err';
+                passInput.className = 'invalid';
+            } else if (!/[A-Z]/.test(value)) {
+                passHint.textContent = 'Add at least one uppercase letter (' + labels[strength] + ')';
+                passHint.className = 'hint err';
+                passInput.className = 'invalid';
+            } else if (!/\d/.test(value)) {
+                passHint.textContent = 'Add at least one number (' + labels[strength] + ')';
+                passHint.className = 'hint err';
+                passInput.className = 'invalid';
+            } else {
+                passHint.textContent = labels[strength] + ' password';
+                passHint.className = 'hint ok';
+                passInput.className = 'valid';
+            }
+
+            // also recheck confirm password if it has a value
+            if (confirmInput.value.length > 0) {
+                if (confirmInput.value !== value) {
+                    confirmHint.textContent = 'Passwords do not match';
+                    confirmHint.className = 'hint err';
+                    confirmInput.className = 'invalid';
+                } else {
+                    confirmHint.textContent = 'Passwords match';
+                    confirmHint.className = 'hint ok';
+                    confirmInput.className = 'valid';
+                }
+            }
+        });
+
+
+        // ---- 5. SHOW/HIDE PASSWORD TOGGLE ----
+        toggleBtn.addEventListener('click', function() {
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                toggleBtn.textContent = 'hide';
+            } else {
+                passInput.type = 'password';
+                toggleBtn.textContent = 'show';
+            }
+        });
+
+
+        // ---- 6. CONFIRM PASSWORD ----
+        confirmInput.addEventListener('input', function() {
+            var value = confirmInput.value;
+
+            if (value.length === 0) {
+                confirmHint.textContent = '';
+                confirmHint.className = 'hint';
+                confirmInput.className = '';
+            } else if (value !== passInput.value) {
+                confirmHint.textContent = 'Passwords do not match';
+                confirmHint.className = 'hint err';
+                confirmInput.className = 'invalid';
+            } else {
+                confirmHint.textContent = 'Passwords match';
+                confirmHint.className = 'hint ok';
+                confirmInput.className = 'valid';
+            }
+        });
+
+
+        // ---- 7. ROLE VALIDATION ----
+        roleSelect.addEventListener('change', function() {
+            if (roleSelect.value === '') {
+                roleHint.textContent = 'Please select a role';
+                roleHint.className = 'hint err';
+                roleSelect.className = 'invalid';
+            } else {
+                roleHint.textContent = 'Selected: ' + roleSelect.value;
+                roleHint.className = 'hint ok';
+                roleSelect.className = 'valid';
+            }
+        });
+
+
+        // ---- 8. CHARACTER COUNTER FOR BIO ----
+        bioInput.addEventListener('input', function() {
+            var count = bioInput.value.length;
+            bioCount.textContent = count;
+
+            if (count >= 180) {
+                bioCount.parentElement.className = 'char-count warn';
+            } else {
+                bioCount.parentElement.className = 'char-count';
+            }
+
+            if (count > 0) {
+                bioInput.className = 'valid';
+            } else {
+                bioInput.className = '';
+            }
+        });
+
+
+        // ---- 9. SUBMIT BUTTON ----
+        submitBtn.addEventListener('click', function() {
+            var nameVal = nameInput.value.trim();
+            var nameOk = nameVal.length >= 2 && /^[a-zA-Z\s]+$/.test(nameVal);
+            var emailOk = emailPattern.test(emailInput.value.trim());
+            var phoneOk = /^\d{11}$/.test(phoneInput.value.trim());
+            var passOk = passInput.value.length >= 8
+                         && /[A-Z]/.test(passInput.value)
+                         && /\d/.test(passInput.value);
+            var confirmOk = confirmInput.value === passInput.value
+                            && confirmInput.value.length > 0;
+            var roleOk = roleSelect.value !== '';
+            var expOk = document.querySelector('input[name="exp"]:checked') !== null;
+            var termsOk = termsCheck.checked;
+
+            // trigger validation displays for fields that haven't been touched
+            if (!nameOk && nameInput.value.trim().length === 0) {
+                nameHint.textContent = 'Name is required';
+                nameHint.className = 'hint err';
+                nameInput.className = 'invalid';
+            }
+            if (!emailOk && emailInput.value.trim().length === 0) {
+                emailHint.textContent = 'Email is required';
+                emailHint.className = 'hint err';
+                emailInput.className = 'invalid';
+            }
+            if (!phoneOk && phoneInput.value.trim().length === 0) {
+                phoneHint.textContent = 'Phone number is required';
+                phoneHint.className = 'hint err';
+                phoneInput.className = 'invalid';
+            }
+            if (!passOk && passInput.value.length === 0) {
+                passHint.textContent = 'Password is required';
+                passHint.className = 'hint err';
+                passInput.className = 'invalid';
+            }
+            if (!confirmOk && confirmInput.value.length === 0) {
+                confirmHint.textContent = 'Please confirm your password';
+                confirmHint.className = 'hint err';
+                confirmInput.className = 'invalid';
+            }
+            if (!roleOk) {
+                roleHint.textContent = 'Please select a role';
+                roleHint.className = 'hint err';
+                roleSelect.className = 'invalid';
+            }
+            if (!expOk) {
+                expHint.textContent = 'Please select your experience level';
+                expHint.className = 'hint err';
+            }
+            if (!termsOk) {
+                termsHint.textContent = 'You must agree to the terms';
+                termsHint.className = 'hint err';
+            }
+
+            if (nameOk && emailOk && phoneOk && passOk && confirmOk && roleOk && expOk && termsOk) {
+                formResult.textContent = 'All fields are valid. Registration submitted successfully!';
+                formResult.className = 'form-result pass';
+            } else {
+                var problems = [];
+                if (!nameOk)    problems.push('name');
+                if (!emailOk)   problems.push('email');
+                if (!phoneOk)   problems.push('phone');
+                if (!passOk)    problems.push('password');
+                if (!confirmOk) problems.push('confirm password');
+                if (!roleOk)    problems.push('role');
+                if (!expOk)     problems.push('experience');
+                if (!termsOk)   problems.push('terms');
+
+                formResult.textContent = 'Please fix the following fields: ' + problems.join(', ');
+                formResult.className = 'form-result fail';
+            }
+
+            setTimeout(function() {
+                formResult.className = 'form-result';
+            }, 5000);
+        });
+
+
+        // ---- 10. TERMS CHECKBOX ----
+        termsCheck.addEventListener('change', function() {
+            if (termsCheck.checked) {
+                termsHint.textContent = '';
+                termsHint.className = 'hint';
+            } else {
+                termsHint.textContent = 'You must agree to the terms';
+                termsHint.className = 'hint err';
+            }
+        });
+
+
+        // ---- 11. EXPERIENCE RADIO ----
+        var radios = document.querySelectorAll('input[name="exp"]');
+        for (var i = 0; i < radios.length; i++) {
+            radios[i].addEventListener('change', function() {
+                expHint.textContent = '';
+                expHint.className = 'hint';
+            });
+        }
+
+
+        // ---- 12. RESET BUTTON ----
+        resetBtn.addEventListener('click', function() {
+            // clear all inputs
+            nameInput.value = '';
+            emailInput.value = '';
+            phoneInput.value = '';
+            passInput.value = '';
+            passInput.type = 'password';
+            toggleBtn.textContent = 'show';
+            confirmInput.value = '';
+            roleSelect.value = '';
+            bioInput.value = '';
+            termsCheck.checked = false;
+
+            // clear all radio buttons
+            var radios = document.querySelectorAll('input[name="exp"]');
+            for (var i = 0; i < radios.length; i++) {
+                radios[i].checked = false;
+            }
+
+            // clear all hints and classes
+            var allHints = [nameHint, emailHint, phoneHint, passHint, confirmHint, roleHint, expHint, termsHint];
+            for (var i = 0; i < allHints.length; i++) {
+                allHints[i].textContent = '';
+                allHints[i].className = 'hint';
+            }
+
+            var allInputs = [nameInput, emailInput, phoneInput, passInput, confirmInput];
+            for (var i = 0; i < allInputs.length; i++) {
+                allInputs[i].className = '';
+            }
+
+            roleSelect.className = '';
+            bioInput.className = '';
+            bioCount.textContent = '0';
+            bioCount.parentElement.className = 'char-count';
+            strengthFill.style.width = '0%';
+            formResult.className = 'form-result';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Form - No CSS</title>
+</head>
+<body>
+
+    <h1>Registration Form</h1>
+    <p>This form uses only HTML. No CSS has been applied. Everything you see is the browser's default styling.</p>
+    <hr>
+
+    <form action="/register" method="POST">
+
+        <fieldset>
+            <legend>Personal Details</legend>
+
+            <label for="name">Full Name:</label><br>
+            <input type="text" id="name" name="name" placeholder="John Smith" required><br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="john@mail.com" required><br><br>
+
+            <label for="phone">Phone:</label><br>
+            <input type="tel" id="phone" name="phone" placeholder="07712345678"><br><br>
+
+            <label for="dob">Date of Birth:</label><br>
+            <input type="date" id="dob" name="dob"><br><br>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Account</legend>
+
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required><br><br>
+
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required><br><br>
+
+            <label for="confirm">Confirm Password:</label><br>
+            <input type="password" id="confirm" name="confirm" required><br><br>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Preferences</legend>
+
+            <label for="role">Role:</label><br>
+            <select id="role" name="role">
+                <option value="">-- Select --</option>
+                <option value="student">Student</option>
+                <option value="developer">Developer</option>
+                <option value="designer">Designer</option>
+            </select><br><br>
+
+            <p>Experience:</p>
+            <input type="radio" id="beginner" name="level" value="beginner">
+            <label for="beginner">Beginner</label><br>
+            <input type="radio" id="intermediate" name="level" value="intermediate">
+            <label for="intermediate">Intermediate</label><br>
+            <input type="radio" id="advanced" name="level" value="advanced">
+            <label for="advanced">Advanced</label><br><br>
+
+            <label for="bio">About you:</label><br>
+            <textarea id="bio" name="bio" rows="4" cols="40" placeholder="Tell us about yourself"></textarea><br><br>
+
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the terms</label><br><br>
+        </fieldset>
+
+        <br>
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+    </form>
+
+    <br>
+    <p><a href="index.html">Back to portfolio</a></p>
+
+</body>
+</html>
